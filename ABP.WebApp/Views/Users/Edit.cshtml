@@ -1,0 +1,132 @@
+﻿@model ABP.Application.ViewModels.Users.EditUserViewModel
+
+@{
+    ViewData["Title"] = "Editar usuario";
+}
+
+<div class="container mt-4">
+
+    <h2>Editar usuario</h2>
+    <p class="text-muted">
+        Modifique la informacion del usuario seleccionado.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Edit" method="post">
+
+                <input asp-for="Id" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Identification" class="form-label"></label>
+                        <input asp-for="Identification" class="form-control" />
+                        <span asp-validation-for="Identification" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="UserName" class="form-label"></label>
+                        <input asp-for="UserName" class="form-control" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Tipo de usuario</label>
+                        <input value="@Model.Role"
+                               class="form-control"
+                               disabled />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password"
+                               class="form-control"
+                               autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword"
+                               class="form-control"
+                               autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    @if (Model.Role == "Cliente")
+                    {
+                        <div class="col-md-6">
+
+                            <label asp-for="AdditionalBalance" class="form-label"></label>
+
+                            <div class="input-group">
+                                <span class="input-group-text">RD$</span>
+                                <input asp-for="AdditionalBalance"
+                                       type="number"
+                                       step="0.01"
+                                       min="0"
+                                       class="form-control" />
+                            </div>
+
+                            <span asp-validation-for="AdditionalBalance" class="text-danger"></span>
+
+                            <small class="text-muted">
+                                Se sumara al balance de la cuenta principal.
+                            </small>
+
+                        </div>
+                    }
+
+                </div>
+
+                <div class="alert alert-info mt-4">
+                    Deje los campos de contrasena vacios si no desea modificarla.
+                    El tipo de usuario no puede cambiarse.
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

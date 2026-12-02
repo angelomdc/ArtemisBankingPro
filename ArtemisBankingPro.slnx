@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="ABP.Application/ABP.Application.csproj" />
+  <Project Path="ABP.Domain/ABP.Domain.csproj" />
+  <Project Path="ABP.Infrastructure/ABP.Infrastructure.csproj" />
+  <Project Path="ABP.IntegrationTests/ABP.IntegrationTests.csproj" />
+  <Project Path="ABP.Persistence/ABP.Persistence.csproj" />
+  <Project Path="ABP.UnitTests/ABP.UnitTests.csproj" />
+  <Project Path="ABP.WebAPI/ABP.WebAPI.csproj" />
+  <Project Path="ABP.WebApp/ABP.WebApp.csproj" />
+</Solution>

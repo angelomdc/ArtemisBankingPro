@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] | Artemis Banking Pro</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <header class="abp-header">
+
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+
+            <a asp-controller="Account"
+               asp-action="GoHome"
+               class="abp-brand">
+
+                ABP
+                <span>Artemis Banking Pro</span>
+
+            </a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="text-white">
+                        @User.Identity.Name
+                    </span>
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-outline-light btn-sm">
+                            Cerrar sesion
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+
+        </div>
+
+    </header>
+
+    <div class="abp-wrapper">
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <aside class="abp-sidebar">
+
+                <div class="sidebar-title">
+                    MENU PRINCIPAL
+                </div>
+
+                @if (User.IsInRole("Administrador"))
+                {
+                    <div class="sidebar-role">Administrador</div>
+
+                    <a asp-controller="Admin" asp-action="Index">
+                        Home
+                    </a>
+
+                    <a asp-controller="Users" asp-action="Index">
+                        Gestion de usuarios
+                    </a>
+
+                    <a asp-controller="Loans" asp-action="Index">
+                        Gestion de prestamos
+                    </a>
+
+                    <a asp-controller="CreditCards" asp-action="Index">
+                        Gestion de tarjetas de credito
+                    </a>
+
+                    <a asp-controller="SavingsAccounts" asp-action="Index">
+                        Gestion de cuentas de ahorro
+                    </a>
+                }
+                else if (User.IsInRole("Cliente"))
+                {
+                    <div class="sidebar-role">Cliente</div>
+
+                    <a asp-controller="Client" asp-action="Index">
+                        Home
+                    </a>
+
+                    <a asp-controller="Beneficiaries" asp-action="Index">
+                        Beneficiarios
+                    </a>
+
+                    <a asp-controller="Transactions" asp-action="Index">
+                        Transacciones
+                    </a>
+
+                    <a asp-controller="CashAdvance" asp-action="Index">
+                        Avances de efectivo
+                    </a>
+
+                    <a asp-controller="Transfers" asp-action="Index">
+                        Transferencia entre cuentas
+                    </a>
+                }
+                else if (User.IsInRole("Cajero"))
+                {
+                    <div class="sidebar-role">Cajero</div>
+
+                    <a asp-controller="Cashier" asp-action="Index">
+                        Home
+                    </a>
+
+                    <a asp-controller="Cashier" asp-action="Deposit">
+                        Deposito
+                    </a>
+
+                    <a asp-controller="Cashier" asp-action="Withdrawal">
+                        Retiro
+                    </a>
+
+                    <a asp-controller="Cashier" asp-action="CreditCardPayment">
+                        Pago a tarjeta de credito
+                    </a>
+
+                    <a asp-controller="Cashier" asp-action="LoanPayment">
+                        Pago a prestamo
+                    </a>
+
+                    <a asp-controller="Cashier" asp-action="ThirdPartyTransfer">
+                        Transacciones a terceros
+                    </a>
+                }
+
+            </aside>
+        }
+
+        <main class="abp-content">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <footer class="abp-footer">
+
+        Artemis Banking Pro &copy; 2026 | Plataforma de banca digital
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

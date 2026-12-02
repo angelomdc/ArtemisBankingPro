@@ -1,0 +1,134 @@
+﻿@model ABP.Application.ViewModels.Account.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>Login | Artemis Banking Pro</title>
+
+    <link rel="stylesheet"
+          href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            border: none;
+            border-radius: 16px;
+        }
+
+        .brand {
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .btn-login {
+            background: #0f766e;
+            color: white;
+            padding: 12px;
+        }
+
+        .btn-login:hover {
+            background: #115e59;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="p-3">
+
+    <div class="card login-card shadow-lg p-4">
+
+        <div class="text-center mb-4">
+            <h1 class="brand">ABP</h1>
+            <h5>Artemis Banking Pro</h5>
+            <p class="text-muted">
+                Plataforma de banca digital
+            </p>
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-warning">
+                @ViewBag.Message
+            </div>
+        }
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="UserName"
+                       class="form-label"></label>
+
+                <input asp-for="UserName"
+                       class="form-control"
+                       autocomplete="username"
+                       placeholder="Ingrese su usuario" />
+
+                <span asp-validation-for="UserName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password"
+                       class="form-label"></label>
+
+                <input asp-for="Password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       placeholder="Ingrese su contraseña" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-login w-100">
+                Iniciar sesión
+            </button>
+
+            <div class="text-center mt-3">
+                <a href="/Account/ForgotPassword">
+                    Restablecer contraseña
+                </a>
+            </div>
+
+        </form>
+
+        <hr />
+
+        <small class="text-center text-muted">
+            Artemis Banking Pro &copy; 2026
+        </small>
+
+    </div>
+
+</body>
+</html>

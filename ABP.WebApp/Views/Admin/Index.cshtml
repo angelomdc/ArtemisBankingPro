@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Dashboard - Administrador";
+}
+
+<div class="container mt-5">
+
+    <h1>Dashboard - Administrador</h1>
+
+    <p>Bienvenido, @User.Identity?.Name</p>
+
+    <div class="alert alert-success">
+        Inicio de sesión exitoso.
+    </div>
+
+    <form asp-controller="Account"
+          asp-action="Logout"
+          method="post">
+
+        <button type="submit" class="btn btn-danger">
+            Cerrar sesión
+        </button>
+
+    </form>
+
+</div>
+
+<a asp-controller="Users"
+   asp-action="Index"
+   class="btn btn-primary mt-3">
+    Gestión de usuarios
+</a>
+

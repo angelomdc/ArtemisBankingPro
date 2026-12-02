@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<div class="container text-center mt-5">
+
+    <h1 class="text-danger">403</h1>
+
+    <h3>Acceso denegado</h3>
+
+    <p>No posee permisos para acceder a esta sección.</p>
+
+    @if (User.Identity?.IsAuthenticated == true &&
+        (User.IsInRole("Administrador") ||
+         User.IsInRole("Cajero") ||
+         User.IsInRole("Cliente")))
+    {
+        <a asp-controller="Account"
+           asp-action="GoHome"
+           class="btn btn-primary">
+            Regresar al Home
+        </a>
+    }
+    else if (User.Identity?.IsAuthenticated != true)
+    {
+        <a asp-controller="Account"
+           asp-action="Login"
+           class="btn btn-primary">
+            Regresar al Login
+        </a>
+    }
+
+</div>
